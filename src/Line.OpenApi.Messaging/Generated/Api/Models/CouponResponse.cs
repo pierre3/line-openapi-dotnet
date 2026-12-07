@@ -13,6 +13,8 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CouponResponse : IAdditionalDataHolder, IParsable
     {
+        /// <summary>End time for coupon acquisition (epoch seconds).Null when acquisition has no end time.</summary>
+        public long? AcquireEndTimestamp { get; set; }
         /// <summary>The acquisitionCondition property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,8 +59,10 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Coupon expiration time (epoch seconds). Coupon cannot be used after this time.</summary>
+        /// <summary>End time for coupon usage (epoch seconds).Contains the endTimestamp specified at creation, or a future timestamp when endTimestamp was omitted.</summary>
         public long? EndTimestamp { get; set; }
+        /// <summary>Number of days a ticket remains usable after acquisition.Null when the coupon does not expire based on the ticket acquisition date.</summary>
+        public int? ExpirationDay { get; set; }
         /// <summary>URL of the main image representing the coupon. Displayed in the coupon list.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -130,6 +134,7 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "acquireEndTimestamp", n => { AcquireEndTimestamp = n.GetLongValue(); } },
                 { "acquisitionCondition", n => { AcquisitionCondition = n.GetObjectValue<global::Line.OpenApi.Messaging.Generated.Api.Models.AcquisitionConditionResponse>(global::Line.OpenApi.Messaging.Generated.Api.Models.AcquisitionConditionResponse.CreateFromDiscriminatorValue); } },
                 { "barcodeImageUrl", n => { BarcodeImageUrl = n.GetStringValue(); } },
                 { "couponCode", n => { CouponCode = n.GetStringValue(); } },
@@ -137,6 +142,7 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
                 { "createdTimestamp", n => { CreatedTimestamp = n.GetLongValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
                 { "endTimestamp", n => { EndTimestamp = n.GetLongValue(); } },
+                { "expirationDay", n => { ExpirationDay = n.GetIntValue(); } },
                 { "imageUrl", n => { ImageUrl = n.GetStringValue(); } },
                 { "maxAcquireCount", n => { MaxAcquireCount = n.GetLongValue(); } },
                 { "maxTicketPerUser", n => { MaxTicketPerUser = n.GetLongValue(); } },
@@ -157,6 +163,7 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteLongValue("acquireEndTimestamp", AcquireEndTimestamp);
             writer.WriteObjectValue<global::Line.OpenApi.Messaging.Generated.Api.Models.AcquisitionConditionResponse>("acquisitionCondition", AcquisitionCondition);
             writer.WriteStringValue("barcodeImageUrl", BarcodeImageUrl);
             writer.WriteStringValue("couponCode", CouponCode);
@@ -164,6 +171,7 @@ namespace Line.OpenApi.Messaging.Generated.Api.Models
             writer.WriteLongValue("createdTimestamp", CreatedTimestamp);
             writer.WriteStringValue("description", Description);
             writer.WriteLongValue("endTimestamp", EndTimestamp);
+            writer.WriteIntValue("expirationDay", ExpirationDay);
             writer.WriteStringValue("imageUrl", ImageUrl);
             writer.WriteLongValue("maxAcquireCount", MaxAcquireCount);
             writer.WriteLongValue("maxTicketPerUser", MaxTicketPerUser);
